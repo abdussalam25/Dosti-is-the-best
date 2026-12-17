@@ -1,0 +1,41 @@
+:root{--night:#12061f;--plum:#3b1254;--rose:#ff6fa5;--blush:#ffd9e6;--lilac:#b9a3e3}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:72px 16px;color:var(--blush);font:16px/1.5 Karla,sans-serif;
+  background:radial-gradient(circle at 15% 10%,#5a1d6e 0,transparent 45%),radial-gradient(circle at 90% 95%,#7a1f55 0,transparent 45%),var(--night);background-attachment:fixed}
+#sky,#floaters{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+main{position:relative;width:100%;max-width:640px;display:grid;justify-items:center;text-align:center}
+.page{width:100%;animation:enter .9s ease both}
+.page.leaving{animation:leave .45s ease forwards}
+@keyframes enter{from{opacity:0;filter:blur(8px);transform:translateY(16px)}}
+@keyframes leave{to{opacity:0;filter:blur(8px);transform:translateY(-16px)}}
+.card{padding:clamp(24px,6vw,44px);background:#1d0b30b8;border:1px solid #ff6fa540;border-radius:180px 180px 24px 24px;padding-top:64px;box-shadow:0 0 80px #ff6fa526;backdrop-filter:blur(10px)}
+#login{max-width:430px}
+h1{font:700 clamp(2rem,7vw,3.2rem)/1.15 'Cormorant Garamond',serif;text-wrap:balance}
+.sub{font:italic 500 1.2rem 'Cormorant Garamond',serif;color:var(--lilac);margin:10px 0 22px}
+form{display:grid;gap:8px;text-align:left}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #b9a3e355;background:#0d0418;color:#fff;font:inherit}
+.pw{position:relative}.pw input{padding-right:70px}
+.pw button{position:absolute;right:8px;top:50%;translate:0 -50%}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.btn{width:100%;padding:13px 28px;border-radius:40px;font-weight:600;color:#1d0b30;background:linear-gradient(100deg,var(--rose),#d99bff);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px #ff6fa566}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.light{background:#fff}
+.page>.btn[data-go]{width:auto;margin-top:32px}
+.link{color:var(--lilac);text-decoration:underline;padding:6px}
+form .link{justify-self:end}
+.or{margin:16px 0;color:var(--lilac)}
+#msg{margin-top:10px;min-height:1.5em;color:#ffb3c9}
+.poem{font:italic 500 clamp(1.35rem,4.5vw,1.9rem)/1.7 'Cormorant Garamond',serif;white-space:pre-line;margin-top:24px}
+#greeting .poem{min-height:14em}
+#poem.typing::after{content:'|';color:var(--rose);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bloom{font-size:2rem;margin-bottom:12px;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.08)}}
+.corner{position:fixed;z-index:2;top:16px;padding:8px 14px;border:1px solid #b9a3e366;border-radius:30px;background:#12061fcc}
+.left{left:16px}.right{right:16px}
+#floaters span{position:absolute;bottom:-60px;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#floaters{display:none}}

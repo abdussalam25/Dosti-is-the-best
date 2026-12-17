@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to My Little World ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="floaters" aria-hidden="true"></div>
+<button id="mute" class="corner left" hidden>🔊 Mute</button>
+<button id="logout" class="corner right" hidden>Log out</button>
+
+<main>
+  <p id="loading">Opening…</p>
+
+  <section id="login" class="page card" hidden>
+    <h1>Welcome to My Little World ❤️</h1>
+    <p class="sub">Some feelings are better expressed through words...</p>
+    <button id="google" class="btn light">Login with Google</button>
+    <p class="or">or use your email</p>
+    <form id="form">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="password">Password</label>
+      <div class="pw">
+        <input id="password" type="password" autocomplete="current-password" minlength="6" required>
+        <button type="button" id="toggle" aria-pressed="false">Show</button>
+      </div>
+      <button type="button" id="forgot" class="link">Forgot password?</button>
+      <button id="submit" class="btn">Login</button>
+    </form>
+    <button id="mode" class="link">New here? Create an account</button>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <section id="greeting" class="page" hidden>
+    <h1>Ek Choti Si Baat... 💔</h1>
+    <p id="poem" class="poem"></p>
+    <button class="btn" data-go="thanks">Next ❤️</button>
+  </section>
+
+  <section id="thanks" class="page card" hidden>
+    <div class="bloom" aria-hidden="true">🌸 🌹 💗 🌹 🌸</div>
+    <h1>Thank You For Being Here! ❤️</h1>
+    <p class="poem">Shukriya meri choti si duniya ka hissa banne ke liye. Kuch baatein lafzon mein bayan nahi hoti, bas dil mehsoos karta hai. 🥹</p>
+    <button class="btn" data-go="greeting">Back to Memories</button>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
